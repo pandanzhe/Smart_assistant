@@ -1,0 +1,14 @@
+{
+    "base_model": "Qwen3-4B",
+    "local_model_path": "/home/whuer/data_copilot/Qwen3-4B",
+    "train_data_path": "/home/whuer/data_copilot/Smart_Assistant/Smart_Assistant_model_optimization/data/finetune/mem_finetune.json",
+    "output_dir": "./backend/lora/adapters",
+    "epochs": 3,
+    "batch_size": 1,
+    "accum_steps": 4,
+    "learning_rate": 0.0001,
+    "r": 4,
+    "alpha": 16,
+    "dropout": 0.05,
+    "max_length": 1024
+}

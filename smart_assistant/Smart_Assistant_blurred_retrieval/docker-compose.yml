@@ -1,0 +1,36 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.10.0
+    container_name: qdrant_blurred_lib  # 与交互助手的 qdrant 容器名不同
+    ports:
+      - "6335:6333"  # 外部端口 6335，避免与交互助手的 6333/6334 冲突
+    volumes:
+      - ./qdrant_storage:/qdrant/storage
+
+  backend:
+    build: ./backend
+    container_name: blurred_backend
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ./backend:/app
+      - /home/whuer/data_copilot/bge-m3:/app/bge-m3  # 使用绝对路径挂载模型
+    ports:
+      - "8000:8000"
+    environment:
+      - QDRANT_URL=http://qdrant:6333
+      - MODEL_PATH=/app/bge-m3
+    depends_on:
+      - qdrant
+
+  frontend:
+    build: ./frontend
+    container_name: blurred_frontend
+    command: streamlit run app.py --server.port 8501 --server.address 0.0.0.0
+    volumes:
+      - ./frontend:/app
+    ports:
+      - "8501:8501"
+    environment:
+      - API_BASE=http://backend:8000  # 容器间通信
+    depends_on:
+      - backend

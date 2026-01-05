@@ -1,0 +1,11 @@
+qdrant_storage/
+neo4j_data/
+neo4j_logs/
+neo4j_plugins/
+nginx/html/
+*.pyc
+__pycache__/
+*.log
+*.wav
+*.pdf
+.env
